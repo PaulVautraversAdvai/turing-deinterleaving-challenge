@@ -174,6 +174,27 @@ For running the jupyter notebook demo, please also run
 python3 -m pip install -e ".[demo]"
 ```
 
+### Using uv
+
+Dependencies and the `dev` and `demo` extras are declared in `pyproject.toml`.
+From the repository root, create or update the environment with:
+
+```commandline
+uv sync
+# Include development and notebook dependencies:
+uv sync --extra dev --extra demo
+```
+
+To use this library from another uv project:
+
+```commandline
+uv add /path/to/turing-deinterleaving-challenge
+```
+
+The requirements files remain as compatibility entry points for pip; run
+`pip install -r requirements.txt` (or its dev/demo counterpart) from the
+repository root.
+
 ### Data Download
 The data is available on HuggingFace and can be downloaded directly here: [https://huggingface.co/datasets/alan-turing-institute/turing-deinterleaving-challenge](https://huggingface.co/datasets/alan-turing-institute/turing-deinterleaving-challenge). 
 If you have a HuggingFace token that 

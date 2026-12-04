@@ -1,2 +1,2 @@
-ipykernel
-ipywidgets
+# Compatibility entry point; dependencies are declared in pyproject.toml.
+.[demo]

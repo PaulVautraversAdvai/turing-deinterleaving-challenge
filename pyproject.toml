@@ -1,5 +1,5 @@
 [build-system]
-    requires = ["hatchling", "hatch-requirements-txt"]
+    requires = ["hatchling"]
     build-backend = "hatchling.build"
 
 [tool.hatch.metadata]
@@ -16,14 +16,28 @@
     ]
     description = "The Turing Deinterleaving Challenge (TDC) aims to provide the radar research community with a unified benchmark and dataset, fulfilling the need for data and model comparison"
     readme = "README.md"
-    requires-python = ">=3.10"
+    requires-python = ">=3.11"
+dependencies = [
+    "h5py>=3.15,<4",
+    "numpy>=2.3,<3",
+    "jaxtyping>=0.3.3,<1",
+    "pydantic>=2,<3",
+    "huggingface_hub>=1,<2",
+    "datasets>=4,<5",
+    "torch>=2.5,<3",
+    "matplotlib>=3.5,<4",
+    "scikit-learn>1.5,<2",
+    "distinctipy>1,<2",
+    "python-dotenv>1,<2",
+    "dotenv>=0.9.9",
+    "ipykernel>=7.3.0",
+    "tqdm>=4.70.1",
+    "seaborn",
+]
 
-[tool.hatch.metadata.hooks.requirements_txt]
-    files = ["requirements.txt"]
-
-[tool.hatch.metadata.hooks.requirements_txt.optional-dependencies]
-    dev = ["requirements_dev.txt"]
-    demo = ["requirements_demo.txt"]
+[project.optional-dependencies]
+    dev = ["pytest>=6", "pytest-cov>=3", "pre-commit"]
+    demo = ["ipykernel", "ipywidgets"]
 
 [project.urls]
 Homepage = "https://github.com/egunn-turing/turing-deinterleaving-challenge"
